@@ -285,7 +285,16 @@
       vis.classList.add('has-media'); if (vis.__stream) vis.__stream.stop(); if (isVideo) vis.classList.add('is-video');
       else root.querySelectorAll('.kb-gl').forEach(function (g) { g.style.backgroundImage = cssUrl(url); });
     };
-    var fail = function () { vis.classList.remove('has-media', 'is-video'); if (m.parentNode) m.parentNode.removeChild(m); if (vis.__stream) vis.__stream.start(); };
+    // 이미지가 안 열리면: 다른 경로 → 코드에 내장된 이미지 → 마지막으로 빛줄기 애니메이션
+    var tries = [];
+    if (type === 'image') {
+      ['assets/main.jpg', 'main.jpg', 'assets/main.png', 'main.png'].forEach(function (u) { if (u !== url) tries.push(u); });
+      if (window.KABI_BUILTIN_IMAGE && url !== window.KABI_BUILTIN_IMAGE) tries.push(window.KABI_BUILTIN_IMAGE);
+    }
+    var fail = function () {
+      if (!isVideo && tries.length) { url = tries.shift(); m.src = url; return; }
+      vis.classList.remove('has-media', 'is-video'); if (m.parentNode) m.parentNode.removeChild(m); if (vis.__stream) vis.__stream.start();
+    };
     if (isVideo) {
       m.muted = true; m.loop = true; m.playsInline = true; m.setAttribute('playsinline', ''); m.setAttribute('muted', '');
       m.preload = 'auto'; if (!reduce) m.autoplay = true;
@@ -294,7 +303,7 @@
     } else {
       m.alt = ''; m.decoding = 'async';
       m.addEventListener('load', ok, { once: true });
-      m.addEventListener('error', fail, { once: true });
+      m.addEventListener('error', fail);
     }
     m.src = url;
     inner.insertBefore(m, inner.firstChild);

@@ -226,6 +226,10 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
 #kabi-root input.kb-range:disabled{opacity:.35; cursor:default}
 #kabi-root .kb-player.is-empty .kb-ctrl, #kabi-root .kb-player.is-empty .kb-time{opacity:.4}
 
+/* ── credit ────────────────────────────────────────────────────── */
+#kabi-root .kb-credit{margin:14px 0 0; text-align:center; font:300 8px/1 var(--kb-mono); letter-spacing:.32em; text-indent:.32em; color:rgba(120,132,165,.5); text-transform:lowercase; -webkit-user-select:none; user-select:none}
+#kabi-root .kb-credit::before, #kabi-root .kb-credit::after{content:""; display:inline-block; width:14px; height:1px; margin:0 10px; vertical-align:2px; background:linear-gradient(90deg, transparent, rgba(61,99,255,.6), transparent)}
+
 /* ── responsive ────────────────────────────────────────────────── */
 @media (max-width:520px){
   #kabi-root .kb-stage{padding:max(26px, calc(env(safe-area-inset-top) + 16px)) max(18px, calc(env(safe-area-inset-right) + 14px)) max(22px, calc(env(safe-area-inset-bottom) + 14px)) max(18px, calc(env(safe-area-inset-left) + 14px))}
@@ -240,6 +244,8 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
   #kabi-root .kb-ico{width:32px; height:36px}
   #kabi-root .kb-play{width:36px; height:36px}
 }
+
+@media (max-width:420px){ #kabi-root .kb-track-artist{display:none} #kabi-root .kb-track{max-width:42%} }
 
 /* ── motion off ────────────────────────────────────────────────── */
 #kabi-root.kb-still *, #kabi-root.kb-still *::before, #kabi-root.kb-still *::after,

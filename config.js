@@ -65,9 +65,9 @@ window.KABI_CONFIG = {
      음악 파일(mp3 권장)을 assets 폴더에 올리고 url 에 "assets/파일이름.mp3" 입력
      (url이 비어 있으면 플레이어는 '대기' 상태로 표시) */
   audio: {
-    url: "",
-    title: "",
-    artist: "",
+    url: "https://file.garden/amIq_MQeMk0LFMyY/The%20Chase%20(SONGUN%20Remix).mp3",
+    title: "The Chase (SONGUN Remix)",
+    artist: "Hearts2Hearts",
     volume: 0.38,                 // 0 ~ 1  (0.38 = 38)
     fadeInSeconds: 4,             // 처음 재생될 때 소리가 커지는 시간(초)
     loop: true,
