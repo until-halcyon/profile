@@ -6,8 +6,8 @@ window.KABI_CONFIG = {
   mountMode: "fullscreen",
 
   /* ── 크기 (px) ── */
-  containerMaxWidth: 420,     // 메인 비주얼 너비 (세로 4:5 비율 유지)
-  modalMaxWidth: 500,
+  containerMaxWidth: 440,     // 메인 창 너비
+  modalMaxWidth: 420,
 
   /* ── 입장 화면 ──
      별똥별이 떨어지는 첫 화면 → 클릭(터치)하면 BGM이 재생되며 메인으로 넘어감
@@ -35,9 +35,12 @@ window.KABI_CONFIG = {
      URL이 비어 있거나 로드에 실패하면 자동으로 그래픽으로 대체됩니다.   */
   mainVisualType: "image",
   mainImageUrl: "assets/main.jpg",
+  /* 콜라주 칸 3개 (위 오른쪽 · 아래 왼쪽 위 · 아래 왼쪽 아래) — 비우면 내장 이미지 */
+  collage: ["assets/collage-c1-angel.jpg", "assets/collage-c2-cd.jpg", "assets/collage-c3-stars.jpg"],
   mainGifUrl: "",
   mainLoopUrl: "",
-  fallbackGraphicMode: "stream",       // 이미지가 없거나 실패했을 때: "stream"(빛줄기 애니메이션) | "figure" | "abstract" | "minimal"
+  dither: true,                        // 이미지를 CRT 도트(디더링)로 변환 — false면 원본 사진 그대로
+  fallbackGraphicMode: "stream",       // 이미지가 없을 때 나오는 빛줄기 애니메이션
   visualOpacity: 1,                    // 0 ~ 1
   visualGlowStrength: 1,               // 0 ~ 1.6  (빛 번짐 세기)
   visualPosition: "50% 50%",           // 이미지 초점 (CSS object-position)

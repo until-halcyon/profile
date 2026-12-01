@@ -9,8 +9,8 @@
 
   /* ── config ─────────────────────────────────────────────── */
   var D = {
-    mountMode: 'fullscreen', intro: true, introText: 'auto', customCursor: true, cursorGlow: true, favicon: true, faviconUrl: '', selectionGlow: true, containerMaxWidth: 420, modalMaxWidth: 500, animations: true, glitch: true,
-    mainVisualType: 'graphic', mainImageUrl: '', carrdImageId: 'kabimain', mainGifUrl: '', mainLoopUrl: '',
+    mountMode: 'fullscreen', intro: true, introText: 'auto', customCursor: true, cursorGlow: true, favicon: true, faviconUrl: '', selectionGlow: true, containerMaxWidth: 440, modalMaxWidth: 420, collage: [], animations: true, glitch: true,
+    dither: true, mainVisualType: 'graphic', mainImageUrl: '', carrdImageId: 'kabimain', mainGifUrl: '', mainLoopUrl: '',
     fallbackGraphicMode: 'stream', visualOpacity: 1, visualGlowStrength: 1,
     visualPosition: '50% 50%', visualScale: 1, mediaOverlayEffects: true,
     backgroundImageUrl: '', backgroundImageOpacity: .18, theme: {},
@@ -56,73 +56,6 @@
     el.style.setProperty('--kb-glow', clamp(C.visualGlowStrength, 0, 1.6));
   }
   applyVars(root);
-
-  /* ═══ MAIN ARTWORK — generated SVG, rasterised once (light on mobile) ═══ */
-  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-  function f(n) { return Math.round(n * 10) / 10; }
-
-  function artSVG(mode) {
-    var r = rng(530), o = [];
-    var FIG = 'M640,40 L640,770 L190,770 C215,700 240,640 285,580 C315,540 330,505 330,465 C330,435 326,415 318,402 C300,392 285,380 276,362 C270,350 272,338 280,328 C272,322 266,316 268,308 C264,302 266,296 272,292 C266,286 266,280 274,276 C266,272 256,268 254,262 C252,254 262,244 272,236 C284,222 296,206 300,190 C302,180 300,172 306,160 C318,128 344,100 380,80 C440,48 540,30 640,40 Z';
-    var BLOBS = [
-      'M120,560 C90,470 150,380 240,360 C330,340 380,410 360,480 C340,560 400,600 470,640 C540,680 500,740 400,730 C280,720 160,660 120,560 Z',
-      'M330,120 C400,80 500,110 520,190 C540,270 470,300 430,340 C390,380 330,360 320,300 C310,240 270,160 330,120 Z',
-      'M60,200 C90,150 170,170 180,230 C190,290 140,320 100,310 C60,300 40,250 60,200 Z'
-    ];
-    o.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="960" height="1200">');
-    o.push('<defs>');
-    [2, 6, 16, 40].forEach(function (b) { o.push('<filter id="b' + b + '" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="' + b + '"/></filter>'); });
-    o.push('<filter id="tear" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="turbulence" baseFrequency="0.0015 0.2" numOctaves="1" seed="3" result="n"/>' +
-      '<feComponentTransfer in="n" result="m"><feFuncG type="linear" slope="0" intercept=".5"/></feComponentTransfer>' +
-      '<feDisplacementMap in="SourceGraphic" in2="m" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>' +
-      '<feGaussianBlur in="d" stdDeviation="4 .4" result="h"/><feMerge><feMergeNode in="h"/><feMergeNode in="d"/></feMerge></filter>');
-    o.push('<filter id="ca" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">' +
-      '<feColorMatrix in="SourceGraphic" values="1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0" result="r"/><feOffset in="r" dx="-2" result="r2"/>' +
-      '<feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0" result="g"/>' +
-      '<feColorMatrix in="SourceGraphic" values="0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0" result="b"/><feOffset in="b" dx="2" result="b2"/>' +
-      '<feBlend in="r2" in2="g" mode="screen" result="rg"/><feBlend in="rg" in2="b2" mode="screen"/></filter>');
-    o.push('<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="9"/><feColorMatrix values="0 0 0 0 .55 0 0 0 0 .62 0 0 0 0 1 0 0 0 .6 -.2"/></filter>');
-    o.push('<linearGradient id="body" x1="0" y1=".2" x2="1" y2=".55"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".1" stop-color="#DCE4FF"/><stop offset=".26" stop-color="#7894FF"/><stop offset=".5" stop-color="#2E4FFF"/><stop offset="1" stop-color="#0E1CA8"/></linearGradient>');
-    o.push('</defs>');
-    o.push('<rect width="600" height="750" fill="#000"/>');
-    o.push('<g filter="url(#ca)">');
-
-    function body(d, id, hot) {
-      o.push('<clipPath id="' + id + '"><path d="' + d + '"/></clipPath>');
-      o.push('<path d="' + d + '" fill="#1E32FF" opacity=".9" filter="url(#b40)"/>');
-      o.push('<path d="' + d + '" fill="#2340FF" opacity=".75" filter="url(#b16)"/>');
-      o.push('<path d="' + d + '" fill="#2340FF" opacity=".3" transform="translate(18 4)" filter="url(#b6)"/>');
-      o.push('<g filter="url(#tear)">');
-      o.push('<path d="' + d + '" fill="url(#body)"/>');
-      o.push('<g clip-path="url(#' + id + ')">');
-      hot.forEach(function (h) { o.push('<ellipse cx="' + h[0] + '" cy="' + h[1] + '" rx="' + h[2] + '" ry="' + h[3] + '" fill="' + h[4] + '" opacity="' + h[5] + '" filter="url(#b16)"/>'); });
-      o.push('<path d="' + d + '" fill="none" stroke="#E6ECFF" stroke-width="8" opacity=".55" filter="url(#b6)"/>');
-      for (var i = 0; i < 46; i++) {
-        o.push('<rect x="' + f(r() * 560) + '" y="' + f(r() * 750) + '" width="' + f(30 + r() * 200) + '" height="' + f(.6 + r() * 1.8) + '" fill="#fff" opacity="' + f(.05 + r() * .22) + '"/>');
-      }
-      o.push('</g></g>');
-      o.push('<path d="' + d + '" fill="none" stroke="#C9D6FF" stroke-width="1.2" opacity=".45" filter="url(#b2)"/>');
-    }
-
-    if (mode === 'figure') {
-      body(FIG, 'cf', [[540, 300, 120, 210, '#040A50', .75], [470, 600, 110, 150, '#060E60', .6], [320, 170, 46, 70, '#fff', .9], [290, 290, 30, 60, '#fff', .75], [330, 470, 22, 90, '#fff', .5], [380, 330, 60, 40, '#AFC2FF', .35]]);
-      o.push('<g fill="none" stroke="#D6E0FF" stroke-linecap="round" filter="url(#b2)">' +
-        '<path d="M318,214 C330,222 344,224 356,218" stroke-width="2" opacity=".7"/>' +
-        '<path d="M300,372 C350,368 410,346 452,318" stroke-width="1.6" opacity=".45"/>' +
-        '<path d="M468,236 C492,226 506,250 498,276 C492,296 476,300 470,288" stroke-width="2.2" opacity=".5"/>' +
-        '<path d="M330,470 C360,500 380,540 384,600" stroke-width="1.4" opacity=".3"/></g>');
-    } else if (mode === 'abstract') {
-      BLOBS.forEach(function (d, i) { body(d, 'ca' + i, [[300, 300, 90, 60, '#fff', .55], [200, 560, 80, 60, '#fff', .4], [420, 640, 50, 40, '#0A1478', .5]]); });
-    } else {
-      o.push('<rect x="0" y="360" width="600" height="30" fill="#2340FF" opacity=".8" filter="url(#b40)"/>');
-      o.push('<g filter="url(#tear)"><rect x="40" y="368" width="520" height="14" fill="#7894FF" opacity=".9" filter="url(#b6)"/><rect x="120" y="373" width="360" height="3" fill="#fff"/></g>');
-    }
-    for (var k = 0; k < 9; k++) o.push('<circle cx="' + f(r() * 600) + '" cy="' + f(r() * 750) + '" r="' + f(.6 + r() * 1.2) + '" fill="#DCE4FF" opacity="' + f(.3 + r() * .6) + '"/>');
-    o.push('</g>');
-    o.push('<rect width="600" height="750" filter="url(#grain)" opacity=".2"/>');
-    o.push('</svg>');
-    return o.join('');
-  }
 
   var vis = $('[data-kb-vis]');
   vis.style.setProperty('--kb-vop', clamp(C.visualOpacity, 0, 1));
@@ -238,29 +171,60 @@
   }
 
   function setArt(u) { vis.style.setProperty('--kb-art', cssUrl(u)); vis.classList.add('art-ready'); }
-  (function renderArt() {
-    var mode = ({ stream: 'stream', figure: 'figure', abstract: 'abstract', minimal: 'minimal', silhouette: 'figure', celestial: 'abstract' })[C.fallbackGraphicMode] || 'stream';
-    if (mode === 'stream') {
-      vis.classList.add('is-stream', 'art-ready');
-      
-      var go = function () { vis.__stream = streamArt($('.kb-stream')); };
-      if (vis.getBoundingClientRect().width > 1) go(); else requestAnimationFrame(go);
-      return;
-    }
-    var svgStr = artSVG(mode);
-    var dataUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgStr);
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var cv = document.createElement('canvas'); cv.width = 960; cv.height = 1200;
-        cv.getContext('2d').drawImage(img, 0, 0, 960, 1200);
-        if (cv.toBlob) cv.toBlob(function (b) { setArt(b ? URL.createObjectURL(b) : dataUrl); }, 'image/jpeg', .92);
-        else setArt(cv.toDataURL('image/jpeg', .92));
-      } catch (e) { setArt(dataUrl); }
-    };
-    img.onerror = function () { setArt(dataUrl); };
-    img.src = dataUrl;
+  (function renderArt() {                                   // 이미지가 없을 때의 대체 애니메이션
+    vis.classList.add('is-stream');
+    var go = function () { vis.__stream = streamArt($('.kb-stream')); };
+    if (vis.getBoundingClientRect().width > 1) go(); else requestAnimationFrame(go);
   })();
+
+  /* ── CRT dither: image → phosphor pixels (ordered Bayer, cobalt palette) ── */
+  function ditherTo(img, cv, bl, W, H, posStr, scale) {
+    try {
+      var iw = img.naturalWidth, ih = img.naturalHeight; if (!iw || !ih) return null;
+      var pos = String(posStr || '50% 50%').split(/\s+/).map(parseFloat), fx = isNaN(pos[0]) ? 50 : pos[0], fy = isNaN(pos[1]) ? fx : pos[1];
+      var ar = W / H, sw = Math.min(iw, ih * ar) / (scale || 1), sh = sw / ar, sx = (iw - sw) * fx / 100, sy = (ih - sh) * fy / 100;
+      cv.width = W; cv.height = H; var g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+      g.drawImage(img, Math.max(0, sx), Math.max(0, sy), sw, sh, 0, 0, W, H);
+      var d = g.getImageData(0, 0, W, H), a = d.data;
+      var B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+      var P = [[0, 0, 0], [10, 18, 90], [35, 64, 255], [118, 146, 255], [226, 234, 255]], n = P.length - 1;
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+        var i = (y * W + x) * 4, r = a[i], gg = a[i + 1], b = a[i + 2];
+        var v = (Math.max(r, gg, b) * .7 + (.2126 * r + .7152 * gg + .0722 * b) * .3) / 255;
+        v = Math.pow(v, 1.15) + ((B[(y & 3) * 4 + (x & 3)] + .5) / 16 - .5) / n;
+        var k = Math.max(0, Math.min(n, Math.round(v * n))), c = P[k];
+        a[i] = c[0]; a[i + 1] = c[1]; a[i + 2] = c[2]; a[i + 3] = 255;
+      }
+      g.putImageData(d, 0, 0);
+      if (bl) { bl.width = W; bl.height = H; bl.getContext('2d').drawImage(cv, 0, 0); }
+      return cv.toDataURL('image/png');
+    } catch (e) { return null; }                             // 다른 사이트 이미지라 변환이 막히면 원본 그대로 표시
+  }
+  function ditherInto(img) {
+    var r = $('.kb-vis-inner').getBoundingClientRect(), k = small ? 2.3 : 2.1, w = r.width > 4 ? r.width : 220, h = r.height > 4 ? r.height : 200;
+    return ditherTo(img, $('.kb-pix'), $('.kb-pix-bloom'), Math.round(w / k), Math.round(h / k), C.visualPosition, clamp(C.visualScale, .2, 4));
+  }
+  /* node dots on every panel corner */
+  root.querySelectorAll('[data-kb-nodes]').forEach(function (el) { ['tl', 'tr', 'bl', 'br'].forEach(function (p) { var n = document.createElement('span'); n.className = 'kb-node ' + p; n.setAttribute('aria-hidden', 'true'); el.appendChild(n); }); });
+
+  /* ── collage cells (4 small pictures around the main image) ── */
+  function collage() {
+    var list = C.collage || [], fb = window.KABI_BUILTIN_COLLAGE || [];
+    root.querySelectorAll('[data-kb-cell]').forEach(function (cell, i) {
+      var tries = [list[i], fb[i]].filter(isSrc);
+      if (!tries.length) { cell.classList.add('is-empty'); return; }
+      var img = new Image(); img.decoding = 'async';
+      img.onload = function () {
+        var r = cell.querySelector('.kb-cell-in').getBoundingClientRect(), w = r.width > 4 ? r.width : 120, h = r.height > 4 ? r.height : 120, k = small ? 2.4 : 2.2;
+        var ok = C.dither !== false && ditherTo(img, cell.querySelector('.kb-pix'), cell.querySelector('.kb-pix-bloom'), Math.max(24, Math.round(w / k)), Math.max(18, Math.round(h / k)), '50% 50%', 1);
+        if (ok) cell.classList.add('is-pix');
+        else { img.className = 'kb-cell-raw'; img.alt = ''; cell.querySelector('.kb-cell-in').appendChild(img); cell.classList.add('is-raw'); }
+      };
+      img.onerror = function () { if (tries.length) img.src = tries.shift(); else cell.classList.add('is-empty'); };
+      img.src = tries.shift();
+    });
+  }
+  if (document.readyState === 'complete') collage(); else window.addEventListener('load', collage);
 
   /* ── user media (image / gif / loop) with graceful fallback ─ */
   (function media() {
@@ -282,8 +246,11 @@
     m.className = 'kb-vis-media'; m.setAttribute('aria-hidden', 'true');
     var inner = $('.kb-vis-inner');
     var ok = function () {
-      vis.classList.add('has-media'); if (vis.__stream) vis.__stream.stop(); if (isVideo) vis.classList.add('is-video');
-      else root.querySelectorAll('.kb-gl').forEach(function (g) { g.style.backgroundImage = cssUrl(url); });
+      vis.classList.add('has-media'); if (vis.__stream) vis.__stream.stop();
+      if (isVideo) { vis.classList.add('is-video'); return; }
+      var px = C.dither !== false ? ditherInto(m) : null;
+      if (px) vis.classList.add('is-pix');
+      root.querySelectorAll('.kb-gl').forEach(function (g) { g.style.backgroundImage = cssUrl(px || url); });
     };
     // 이미지가 안 열리면: 다른 경로 → 코드에 내장된 이미지 → 마지막으로 빛줄기 애니메이션
     var tries = [];
@@ -331,7 +298,7 @@
   }
   /* ═══ INTRO: shooting stars → click to enter (unlocks BGM) ═══ */
   var kbAudio = { play: null };
-  var reveal = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); }); }); };
+  var reveal = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { root.classList.add('is-in'); if (root.__fitMarq) root.__fitMarq(); if (root.__wSize) root.__wSize(); }); }); };
   var introEl = $('[data-kb-intro]'), stage = $('.kb-stage');
   if (!C.intro || !introEl) { if (introEl) introEl.parentNode.removeChild(introEl); reveal(); }
   else (function intro() {
@@ -431,18 +398,8 @@
   }
 
   /* ═══ MODAL ═══════════════════════════════════════════════ */
-  var ruler = function (st) {
-    var t = ''; for (var i = 0; i <= 24; i++) t += '<line x1="' + (i * 5 + .5) + '" y1="0" x2="' + (i * 5 + .5) + '" y2="' + (i % 6 === 0 ? 7 : 3) + '" stroke="#3D63FF" stroke-opacity="' + (i % 6 === 0 ? .9 : .45) + '" stroke-width="1"/>';
-    return '<svg viewBox="0 0 121 8" style="' + st + '">' + t + '</svg>';
-  };
-  var DECO = {
-    info: ruler('right:56px;top:24px;width:121px;height:8px;opacity:.7'),
-    about: ruler('right:56px;top:24px;width:121px;height:8px;opacity:.7'),
-    caution: ruler('right:56px;top:24px;width:121px;height:8px;opacity:.7'),
-    ng: ruler('right:56px;top:24px;width:121px;height:8px;opacity:.7'),
-    links: ruler('right:56px;top:24px;width:121px;height:8px;opacity:.7')
-  };
-  var TITLE = { info: 'INFO', about: 'ABOUT', caution: 'CAUTION', ng: 'NG', links: 'LINKS' };
+  var DECO = {};
+  var TITLE = { info: '[--info]', about: '[--about]', caution: '[--caution]', ng: '[--ng]', links: '[--links]' };
 
   var portal = document.createElement('div');
   portal.id = 'kb-portal'; portal.hidden = true;
@@ -450,10 +407,9 @@
   portal.innerHTML =
     '<div class="kb-overlay" data-kb-close><div class="kb-grain"></div></div>' +
     '<div class="kb-dialog" role="dialog" aria-modal="true" aria-labelledby="kb-dtitle" tabindex="-1">' +
-      '<div class="kb-grain" aria-hidden="true"></div><div class="kb-deco" aria-hidden="true"></div>' +
-      '<header class="kb-dhead"><span class="kb-dstar" aria-hidden="true"></span><h2 class="kb-dtitle" id="kb-dtitle"></h2>' +
-        '<button type="button" class="kb-close" aria-label="닫기"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 1 L9 9 M9 1 L1 9" stroke="currentColor" stroke-width="1"/></svg></button>' +
-      '</header>' +
+      '<div class="kb-dclip" aria-hidden="true"><div class="kb-grain"></div></div><div class="kb-scan" aria-hidden="true"></div><div class="kb-deco" hidden></div>' +
+      '<span class="kb-node tl" aria-hidden="true"></span><span class="kb-node tr" aria-hidden="true"></span><span class="kb-node bl" aria-hidden="true"></span><span class="kb-node br" aria-hidden="true"></span>' +
+      '<header class="kb-dhead"><h2 class="kb-dtitle" id="kb-dtitle"></h2><button type="button" class="kb-close" aria-label="닫기">[ x ]</button></header>' +
       '<div class="kb-dbody" tabindex="0"></div>' +
     '</div>';
   document.body.appendChild(portal);
@@ -505,8 +461,6 @@
 
   function renderLinks(host) {
     var ul = host.querySelector('[data-kb-links]'); if (!ul) return;
-    var star = '<span class="kb-link-star" aria-hidden="true"></span>';
-    var arrow = '<span class="kb-link-arrow" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M2 8 L8 2 M3.5 2 H8 V6.5" fill="none" stroke="currentColor" stroke-width="1"/></svg></span>';
     (C.links || []).forEach(function (L) {
       var li = document.createElement('li'), ok = isUrl(L.url), a, label = String(L.label || 'LINK').toUpperCase();
       if (ok) {
@@ -518,7 +472,7 @@
         a.classList.add('is-empty');
       }
       a.classList.add('kb-link');
-      a.innerHTML = star + '<span class="kb-link-txt"><span class="kb-link-name"></span><span class="kb-link-note"></span></span>' + arrow;
+      a.innerHTML = '<span class="kb-link-name"></span><span class="kb-link-fill" aria-hidden="true"></span><span class="kb-link-note"></span><span class="kb-link-arrow" aria-hidden="true">↗</span>';
       a.querySelector('.kb-link-name').textContent = label;
       var note = a.querySelector('.kb-link-note');
       if (ok) { var u = new URL(L.url, location.href); note.textContent = (u.hostname.replace(/^www\./, '') + u.pathname.replace(/\/$/, '')).slice(0, 40); }
@@ -530,6 +484,20 @@
     });
   }
 
+  /* ── CAUTION trigger-warning: blurred until dragged (or tapped) ── */
+  function bindSpoiler(host) {
+    var sp = host.querySelector('[data-kb-spoiler]'); if (!sp) return;
+    var tog = function () { var on = !sp.classList.contains('is-pin'); sp.classList.toggle('is-pin', on); sp.classList.toggle('is-on', on); sp.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+    sp.addEventListener('click', function () { var s = window.getSelection && window.getSelection(); if (s && !s.isCollapsed) return; tog(); });
+    sp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tog(); } });
+  }
+  document.addEventListener('selectionchange', function () {
+    if (!st.open) return; var sp = portal.querySelector('[data-kb-spoiler]'); if (!sp || sp.classList.contains('is-pin')) return;
+    var s = window.getSelection(), hit = false;
+    try { hit = !!(s && s.rangeCount && !s.isCollapsed && s.getRangeAt(0).intersectsNode(sp)); } catch (e) {}
+    sp.classList.toggle('is-on', hit);
+  });
+
   function openModal(kind, trigger) {
     var tpl = document.getElementById('kb-tpl-' + kind); if (!tpl) return;
     if (st.open && st.kind === kind) return;
@@ -537,7 +505,8 @@
     dbody.innerHTML = '';
     dbody.appendChild(tpl.content ? tpl.content.cloneNode(true) : document.createRange().createContextualFragment(tpl.innerHTML));
     if (kind === 'links') renderLinks(dbody);
-    portal.querySelector('.kb-dtitle').textContent = TITLE[kind] || kind;
+    bindSpoiler(dbody);
+    var tEl = portal.querySelector('.kb-dtitle'); tEl.textContent = TITLE[kind] || kind; tEl.setAttribute('aria-label', kind.toUpperCase());
     portal.querySelector('.kb-deco').innerHTML = DECO[kind] || '';
     dialog.setAttribute('data-kind', kind);
     dbody.scrollTop = 0;
@@ -595,6 +564,52 @@
     var A = C.audio, has = isSrc(A.url);
     $('[data-kb-title]').textContent = A.title || (has ? 'untitled' : '');
     $('[data-kb-artist]').textContent = A.artist || '';
+
+    /* title marquee: scrolls only when the text doesn't fit */
+    var mBox = $('[data-kb-marq]'), mIn = mBox.querySelector('.kb-marq-in'), mSeg = mIn.querySelector('.kb-marq-seg');
+    var fitMarq = function () {
+      mBox.classList.remove('is-run'); while (mIn.children.length > 1) mIn.removeChild(mIn.lastChild);
+      if (reduce || !mBox.clientWidth) return;
+      if (mSeg.scrollWidth > mBox.clientWidth + 1) {
+        mBox.classList.add('is-run');
+        var c = mSeg.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('[data-kb-title],[data-kb-artist]').forEach(function (n) { n.removeAttribute('data-kb-title'); n.removeAttribute('data-kb-artist'); });
+        mIn.appendChild(c);
+        mBox.style.setProperty('--kb-mt', Math.max(6, mSeg.getBoundingClientRect().width / 30).toFixed(1) + 's');
+      }
+    };
+    root.__fitMarq = fitMarq; fitMarq();
+    window.addEventListener('resize', function () { clearTimeout(mBox._t); mBox._t = setTimeout(fitMarq, 150); }, { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMarq);
+
+    /* oscilloscope: moves only while playing */
+    var wCv = $('[data-kb-wave]'), wc = wCv.getContext && wCv.getContext('2d'), wOn = false, wRaf = 0, wAmp = 0, wT0 = performance.now(), wW = 0, wH = 0;
+    var wDraw = function (t) {
+      if (!wc || !wW) return; wc.clearRect(0, 0, wW, wH);
+      wc.strokeStyle = 'rgba(110,140,255,.17)'; wc.lineWidth = 1; wc.beginPath();
+      for (var gx = .5; gx < wW; gx += 9) { wc.moveTo(gx, 0); wc.lineTo(gx, wH); }
+      for (var gy = .5; gy < wH; gy += 9) { wc.moveTo(0, gy); wc.lineTo(wW, gy); }
+      wc.stroke();
+      var mid = wH / 2, amp = wAmp * wH * .36; wc.beginPath();
+      for (var x = 0; x <= wW; x += 2) {
+        var u = x / wW, yv = mid + amp * (Math.sin(u * 12.6 - t * 3.1) * .6 + Math.sin(u * 31 + t * 5.3) * .25 + Math.sin(u * 5 - t * 1.7) * .15) * (.45 + .55 * Math.sin(u * Math.PI));
+        if (x) wc.lineTo(x, yv); else wc.moveTo(x, yv);
+      }
+      wc.strokeStyle = '#C8D4FF'; wc.lineWidth = 1.3; wc.shadowColor = '#3D63FF'; wc.shadowBlur = 8; wc.stroke(); wc.shadowBlur = 0;
+    };
+    var wSize = function () {
+      if (!wc) return; var r = wCv.getBoundingClientRect(), dp = Math.min(window.devicePixelRatio || 1, 2);
+      wW = r.width; wH = r.height; wCv.width = Math.max(1, Math.round(wW * dp)); wCv.height = Math.max(1, Math.round(wH * dp)); wc.setTransform(dp, 0, 0, dp, 0, 0); wDraw((performance.now() - wT0) / 1000);
+    };
+    var wLoop = function (now) {
+      wAmp += ((wOn ? 1 : 0) - wAmp) * .07; wDraw((now - wT0) / 1000);
+      if (wOn || wAmp > .01) wRaf = requestAnimationFrame(wLoop); else { wAmp = 0; wDraw(0); wRaf = 0; }
+    };
+    var wSet = function (on) {
+      if (reduce) { wAmp = on ? .6 : 0; wDraw(0); return; }
+      wOn = on; if (!wRaf && (wOn || wAmp > .01)) wRaf = requestAnimationFrame(wLoop);
+    };
+    wSize(); window.addEventListener('resize', function () { clearTimeout(wCv._t); wCv._t = setTimeout(wSize, 150); }, { passive: true });
+    root.__wSize = wSize;
     var fmt = function (s) { if (!isFinite(s) || s < 0) s = 0; var m = Math.floor(s / 60), x = Math.floor(s % 60); return m + ':' + (x < 10 ? '0' : '') + x; };
     var setP = function (r, v) { r.style.setProperty('--p', v + '%'); };
     var v0 = clamp(A.volume, 0, 1); vol.value = Math.round(v0 * 100); setP(vol, v0 * 100);
@@ -617,7 +632,7 @@
     var seeking = false, broken = false;
     if ('mediaSession' in navigator && window.MediaMetadata) { try { navigator.mediaSession.metadata = new MediaMetadata({ title: A.title || '', artist: A.artist || '' }); } catch (e) {} }
 
-    function ui() { var playing = !au.paused && !au.ended; P.classList.toggle('is-playing', playing); bPlay.setAttribute('aria-label', playing ? '일시정지' : '재생'); }
+    function ui() { var playing = !au.paused && !au.ended; P.classList.toggle('is-playing', playing); bPlay.setAttribute('aria-label', playing ? '일시정지' : '재생'); wSet(playing); }
     function time() {
       var d = au.duration;
       if (!seeking && isFinite(d) && d > 0) { var r = au.currentTime / d * 100; seek.value = Math.round(r * 10); setP(seek, r); }
