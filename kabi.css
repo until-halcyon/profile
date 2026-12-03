@@ -372,3 +372,41 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
   #kb-portal .kb-dhead{height:44px}
   #kb-portal .kb-tw-head{flex-wrap:wrap}
 }
+
+/* ── Compact typography & modal details (2026-12) ───────────── */
+#kabi-root, #kb-portal{font-size:12.5px}
+#kabi-root .kb-intro-text{font-size:18px}
+#kabi-root .kb-bar-l{font-size:15px}
+#kabi-root .kb-row{font-size:17px;letter-spacing:.08em}
+#kabi-root .kb-row-v{font-size:14px}
+#kabi-root .kb-track-title{font-size:11px}
+#kabi-root .kb-track-artist,#kabi-root .kb-time{font-size:14px}
+#kabi-root .kb-credit{font-size:13px;letter-spacing:.16em}
+#kb-portal .kb-dtitle{font-size:18px}
+#kb-portal .kb-close{font-size:16px}
+#kb-portal .kb-p{font-size:12.5px;line-height:1.9}
+#kb-portal .kb-ps{font-size:11.5px}
+#kb-portal .kb-spoiler{font-size:12.5px}
+#kb-portal .kb-tw-label{font-size:16px}
+
+/* INFO / ABOUT: compact left-aligned key/value grid, not edge-to-edge. */
+#kb-portal .kb-tbl{width:fit-content;max-width:100%;min-width:0;margin:0 0 18px}
+#kb-portal .kb-tr{display:grid;grid-template-columns:66px minmax(0,1fr);justify-content:start;gap:12px;min-height:30px;padding:6px 12px}
+#kb-portal .kb-tk{font:500 11.5px/1.4 var(--kb-sans);letter-spacing:.09em;color:var(--kb-ice)}
+#kb-portal .kb-tv,#kb-portal .kb-tv.ko{font:500 12px/1.4 var(--kb-sans);letter-spacing:.025em;text-align:left;overflow-wrap:anywhere;word-break:keep-all;text-shadow:0 0 5px rgba(61,99,255,.65)}
+
+/* LINKS: separate compact window, no stretching dotted leader or URL. */
+#kb-portal .kb-dialog[data-kind="links"]{width:200px;max-width:100%}
+#kb-portal .kb-dialog[data-kind="links"] .kb-dbody{padding:12px;mask-image:none;-webkit-mask-image:none}
+#kb-portal .kb-dialog[data-kind="links"] .kb-dhead{padding-left:12px}
+#kb-portal .kb-link{display:flex;justify-content:flex-start;gap:10px;min-height:36px;padding:8px 10px}
+#kb-portal .kb-link-name{font:500 12px/1.4 var(--kb-sans);letter-spacing:.07em}
+#kb-portal .kb-link-fill,#kb-portal .kb-link-note{display:none}
+#kb-portal .kb-link.is-nudge .kb-link-note{display:block;font:400 10px/1.2 var(--kb-sans);letter-spacing:0;max-width:none;flex:0 1 auto}
+#kb-portal .kb-link-arrow{margin-left:auto;font:400 13px/1 var(--kb-sans);flex:none}
+@media (max-width:520px){
+  #kabi-root .kb-row{font-size:16px}
+  #kabi-root .kb-row-v{font-size:12px}
+  #kb-portal .kb-p{font-size:13px;line-height:1.85}
+  #kb-portal .kb-link{min-height:44px}
+}
