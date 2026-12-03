@@ -423,3 +423,13 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
 #kb-portal .kb-tv.ko.main{text-shadow:0 0 8px var(--kb-electric), 0 0 16px var(--kb-cobalt)}
 #kb-portal .kb-tv.ko.main::after{display:none}
 @media (max-width:360px){#kb-portal .kb-tbl{gap:12px 14px} #kb-portal .kb-tv{font-size:19px}}
+
+/* ── INFO / ABOUT type balance (pixel label 16 · value 19) ───── */
+#kb-portal .kb-tbl{gap:12px 22px; padding-bottom:15px}
+#kb-portal .kb-tr, #kb-portal .kb-tr + .kb-tr{gap:4px}
+#kb-portal .kb-tk{font:400 16px/1 var(--kb-pix); letter-spacing:.12em; color:rgba(150,166,210,.78)}
+#kb-portal .kb-tk::before{width:3px; height:3px}
+#kb-portal .kb-tv{font:400 19px/1.05 var(--kb-pix); letter-spacing:.06em; color:#F1F4FF; text-shadow:0 0 1px rgba(220,230,255,.7), 0 0 6px rgba(61,99,255,.75)}
+#kb-portal .kb-tv.ko{font:500 13px/1.4 var(--kb-sans); letter-spacing:.01em; padding-top:1px}
+#kb-portal .kb-arw{font:400 .74em/1 var(--kb-sans); margin-left:2px; position:relative; top:-.08em}
+@media (max-width:360px){#kb-portal .kb-tv{font-size:18px}}
