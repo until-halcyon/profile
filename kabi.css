@@ -433,3 +433,31 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
 #kb-portal .kb-tv.ko{font:500 13px/1.4 var(--kb-sans); letter-spacing:.01em; padding-top:1px}
 #kb-portal .kb-arw{font:400 .74em/1 var(--kb-sans); margin-left:2px; position:relative; top:-.08em}
 @media (max-width:360px){#kb-portal .kb-tv{font-size:18px}}
+
+/* ── Popups: one English face (same as LINKS) · smaller values · soft dividers ── */
+#kb-portal .kb-tbl{position:relative; gap:12px 22px; padding:0 0 16px 1px; border-bottom:0}
+#kb-portal .kb-tbl::after{content:""; position:absolute; left:0; right:0; bottom:0; height:1px;
+  background:linear-gradient(90deg, transparent, rgba(120,150,255,.5) 30%, rgba(120,150,255,.5) 70%, transparent)}
+#kb-portal .kb-tr, #kb-portal .kb-tr + .kb-tr{gap:5px}
+#kb-portal .kb-tk{font:500 10px/1.2 var(--kb-sans); letter-spacing:.16em; color:rgba(150,166,210,.75)}
+#kb-portal .kb-tk::before{width:3px; height:3px}
+#kb-portal .kb-tv, #kb-portal .kb-tv.ko{font:500 12.5px/1.35 var(--kb-sans); letter-spacing:.07em; color:#F1F4FF; padding-top:0;
+  text-shadow:0 0 6px rgba(61,99,255,.75)}
+#kb-portal .kb-tv.ko{letter-spacing:.02em}
+#kb-portal .kb-arw{font:inherit; margin-left:1px; position:static}
+#kb-portal .kb-tw-label{font:500 12px/1.2 var(--kb-sans); letter-spacing:.1em}
+#kb-portal .kb-tw-head{border-bottom:0; padding-bottom:4px}
+#kb-portal .kb-ps{border-top:0; position:relative}
+#kb-portal .kb-ps::after{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(120,150,255,.4) 30%, rgba(120,150,255,.4) 70%, transparent)}
+
+/* LINKS: no box — a quiet list with fading dividers */
+#kb-portal .kb-links{border:0; box-shadow:none}
+#kb-portal .kb-links li{position:relative}
+#kb-portal .kb-links li + li::before{content:""; position:absolute; left:0; right:0; top:0; height:1px; background:linear-gradient(90deg, transparent, rgba(120,150,255,.45) 25%, rgba(120,150,255,.45) 75%, transparent)}
+#kb-portal .kb-links li + li .kb-link{border-top:0}
+#kb-portal .kb-link{padding:9px 4px; gap:10px}
+#kb-portal .kb-link::after{background:radial-gradient(60% 120% at 30% 50%, rgba(35,64,255,.22), transparent 70%); transform:none; opacity:0; transition:opacity .4s ease}
+#kb-portal .kb-link::before{content:""; position:relative; z-index:1; flex:none; width:3px; height:3px; background:var(--kb-electric); box-shadow:0 0 4px var(--kb-electric), 0 0 9px var(--kb-cobalt)}
+@media (hover:hover){#kb-portal a.kb-link:hover::after{opacity:1; transform:none}}
+#kb-portal .kb-dialog[data-kind="links"] .kb-dbody{padding:8px 14px 12px}
+#kb-portal .kb-dtitle{white-space:nowrap}
