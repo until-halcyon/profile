@@ -71,7 +71,7 @@ window.KABI_CONFIG = {
     url: "https://file.garden/amIq_MQeMk0LFMyY/The%20Chase%20(SONGUN%20Remix).mp3",
     title: "The Chase (SONGUN Remix)",
     artist: "Hearts2Hearts",
-    volume: 0.38,                 // 0 ~ 1  (0.38 = 38)
+    volume: 0.20,                 // 0 ~ 1  (0.20 = 20)
     fadeInSeconds: 4,             // 처음 재생될 때 소리가 커지는 시간(초)
     loop: true,
     playOnFirstInteraction: true  // 방문자의 첫 클릭/터치 후 재생 시도

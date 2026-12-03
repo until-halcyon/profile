@@ -389,11 +389,6 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
 #kb-portal .kb-spoiler{font-size:12.5px}
 #kb-portal .kb-tw-label{font-size:16px}
 
-/* INFO / ABOUT: compact left-aligned key/value grid, not edge-to-edge. */
-#kb-portal .kb-tbl{width:fit-content;max-width:100%;min-width:0;margin:0 0 18px}
-#kb-portal .kb-tr{display:grid;grid-template-columns:66px minmax(0,1fr);justify-content:start;gap:12px;min-height:30px;padding:6px 12px}
-#kb-portal .kb-tk{font:500 11.5px/1.4 var(--kb-sans);letter-spacing:.09em;color:var(--kb-ice)}
-#kb-portal .kb-tv,#kb-portal .kb-tv.ko{font:500 12px/1.4 var(--kb-sans);letter-spacing:.025em;text-align:left;overflow-wrap:anywhere;word-break:keep-all;text-shadow:0 0 5px rgba(61,99,255,.65)}
 
 /* LINKS: separate compact window, no stretching dotted leader or URL. */
 #kb-portal .kb-dialog[data-kind="links"]{width:200px;max-width:100%}
@@ -410,3 +405,21 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
   #kb-portal .kb-p{font-size:13px;line-height:1.85}
   #kb-portal .kb-link{min-height:44px}
 }
+
+/* ── Intro: no box — just the glowing prompt (2026-12) ───────── */
+#kabi-root .kb-intro-box{padding:0; border:0; background:none; box-shadow:none}
+#kabi-root .kb-intro-box > .kb-node{display:none}
+#kabi-root .kb-intro-text{text-shadow:0 0 1px rgba(220,230,255,.95), 0 0 8px rgba(61,99,255,.95), 0 0 22px rgba(35,64,255,.6)}
+@media (hover:hover){#kabi-root .kb-intro:hover .kb-intro-box{box-shadow:none}}
+
+/* ── INFO / ABOUT: boxless spec sheet — 2 columns, label over value ── */
+#kb-portal .kb-tbl{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 20px; width:auto; margin:2px 0 18px; padding:0 0 16px 2px;
+  border:0; box-shadow:none; border-bottom:1px dashed var(--kb-rule-soft)}
+#kb-portal .kb-tr, #kb-portal .kb-tr + .kb-tr{display:flex; flex-direction:column; align-items:flex-start; gap:5px; min-height:0; padding:0; border:0}
+#kb-portal .kb-tk{display:flex; align-items:center; gap:6px; font:400 14px/1 var(--kb-pix); letter-spacing:.16em; color:var(--kb-muted); text-shadow:none}
+#kb-portal .kb-tk::before{content:""; width:4px; height:4px; background:var(--kb-electric); box-shadow:0 0 4px var(--kb-electric), 0 0 9px var(--kb-cobalt)}
+#kb-portal .kb-tv{font:400 21px/1 var(--kb-pix); letter-spacing:.08em; color:#fff; text-align:left; text-shadow:var(--kb-phos)}
+#kb-portal .kb-tv.ko{font:500 13px/1.35 var(--kb-sans); letter-spacing:.02em; word-break:keep-all; text-shadow:0 0 6px rgba(61,99,255,.8)}
+#kb-portal .kb-tv.ko.main{text-shadow:0 0 8px var(--kb-electric), 0 0 16px var(--kb-cobalt)}
+#kb-portal .kb-tv.ko.main::after{display:none}
+@media (max-width:360px){#kb-portal .kb-tbl{gap:12px 14px} #kb-portal .kb-tv{font-size:19px}}
