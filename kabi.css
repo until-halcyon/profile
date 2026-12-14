@@ -461,3 +461,9 @@ html.kb-page-locked, html.kb-page-locked body{overflow:hidden!important}
 @media (hover:hover){#kb-portal a.kb-link:hover::after{opacity:1; transform:none}}
 #kb-portal .kb-dialog[data-kind="links"] .kb-dbody{padding:8px 14px 12px}
 #kb-portal .kb-dtitle{white-space:nowrap}
+
+/* ── No white node dots (2026-12) ───────────────────────────── */
+#kabi-root .kb-node, #kb-portal .kb-node{display:none!important}
+#kabi-root .kb-hr::before, #kabi-root .kb-hr::after,
+#kb-portal .kb-dhead::before, #kb-portal .kb-dhead::after,
+#kabi-root .kb-credit::before, #kabi-root .kb-credit::after{display:none!important}
