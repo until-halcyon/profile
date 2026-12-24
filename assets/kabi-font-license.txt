@@ -1,5 +1,5 @@
-KABI Condensed: Pretendard를 가로 95%로 줄인 수정본
-Modified from Pretendard (width scaled to 95%, renamed).
+KABI Condensed: Pretendard를 가로 90%로 줄인 수정본
+Modified from Pretendard (width scaled to 90%, renamed).
 
 Copyright © 2023 Kil Hyung-jin
 

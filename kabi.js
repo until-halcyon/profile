@@ -1,4 +1,4 @@
-/* KABI . 설정(음악·링크)은 config.js, 소개글은 index.html 에서 고치세요. */
+/* KABI . 음악은 bgm.js, 링크는 config.js, 소개글은 index.html 에서 고치세요. */
 (function () {
   'use strict';
   var root = document.getElementById('kabi');
@@ -6,7 +6,7 @@
   root.dataset.ready = '1';
 
   var U = window.KABI_CONFIG || {}, C = Object.assign({ intro: true, introText: 'auto', customCursor: true, selectionGlow: true, animations: true, links: [] }, U);
-  C.audio = Object.assign({ url: '', title: '', artist: '', volume: .2, fadeInSeconds: 4, loop: true, playOnFirstInteraction: true }, U.audio || {});
+  C.audio = Object.assign({ url: '', title: '', artist: '', volume: .2, fadeInSeconds: 4, loop: true, playOnFirstInteraction: true }, U.audio || {}, window.KABI_BGM || {});
   var mq = function (q) { return window.matchMedia(q).matches; };
   var still = mq('(prefers-reduced-motion: reduce)') || C.animations === false;
   var fine = mq('(hover: hover) and (pointer: fine)');
