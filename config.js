@@ -3,8 +3,8 @@
 window.KABI_CONFIG = {
   links: [
     { label: "TWITTER", url: "https://x.com/untilhalcyon" },
-    { label: "PERSONA", url: "https://yumavv0ndervvall-blip.github.io/halcyon/" },
-    { label: "ARCHIVE", url: "https://until-halcyon.tistory.com/" }
+    { label: "PERSONA", url: "https://yumavv0ndervvall-blip.github.io/halcyon" },
+    { label: "ARCHIVE", url: "https://until-halcyon.tistory.com" }
   ],
 
   intro: true,          // 첫 화면(click to enter). false 면 바로 들어감
