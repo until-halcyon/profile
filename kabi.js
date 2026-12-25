@@ -16,79 +16,94 @@
   if (still) root.classList.add('still');
   if (C.customCursor && fine) root.classList.add('cur');
 
-  /* ═══ 별: 흰색·회색·검정이 거칠게 부서지는 별. 바로 그림 (이미지 파일 없음) ═══ */
+  /* ═══ 별: 가운데가 뚫린 크롬 별. 화면 주사율 그대로 바로 그림 (이미지 파일 없음) ═══ */
   var spin = 0, spinTo = 0;
   var turn = function () { if (!still) spinTo += Math.PI * 2; };
   (function () {
     var cv = $('.star'), gl = cv.getContext('webgl', { alpha: true, antialias: true });
     var fail = function () { cv.hidden = true; $('.star-alt').removeAttribute('hidden'); };
-    if (!gl || !gl.getExtension('OES_standard_derivatives')) return fail();
-    /* 모형 */
-    var F = function (x, y, z) { var d = 0; z *= 1.45; for (var i = 0; i < 5; i++) { var a = 1.570796 + i * 1.256637, u = Math.cos(a), v = Math.sin(a), c = clamp(x * u + y * v, 0, .97), dx = x - u * c, dy = y - v * c; d += Math.exp(-22 * (Math.sqrt(dx * dx + dy * dy + z * z) - .335 * (1 - c / .985) - .004)); } return d - 1; };
-    var cut = function (f, hi) { var lo = 0; for (var i = 0; i < 26; i++) { var m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return lo; };
-    var NA = 32, NR = 26, W = NR + 1, V = [], O = [], I = [], arm = [];
-    for (var i = 0; i <= NA; i++) {
-      var k = i / NA * 2 - 1, th = Math.PI / 5 * (k < 0 ? -1 : 1) * Math.pow(Math.abs(k), 2.4), cx = -Math.sin(th), cy = Math.cos(th), rm = cut(function (r) { return F(cx * r, cy * r, 0); }, 1.1);
-      for (var j2 = 0; j2 <= NR; j2++) { var r = rm * Math.sin(j2 / NR * Math.PI / 2), x = cx * r, y = cy * r; arm.push([x, y, j2 === NR ? 0 : cut(function (z) { return F(x, y, z); }, .6)]); }
+    if (!gl) return fail();
+    /* 모양: 바깥 윤곽 OUT, 안쪽 구멍 HOLE (같은 순서의 꼭짓점 10개씩) · H 두께. */
+    var OUT = [[-0.3378, 0.5763], [-0.0592, 0.3664], [1.0019, 0.6832], [0.4676, 0.0878], [0.9027, -0.2748], [0.0477, -0.229], [-0.4408, -0.6832], [-0.4561, -0.2176], [-1.0019, -0.1336], [-0.4179, 0.1641]], HOLE = [[-0.2586, 0.3514], [-0.0813, 0.227], [0.5932, 0.4424], [0.2902, 0.0783], [0.5352, -0.1227], [0.0065, -0.1055], [-0.3173, -0.3918], [-0.3262, -0.113], [-0.6027, -0.0639], [-0.3292, 0.0818]], H = .070, NU = 6, NS = 14, V = [], K = [], E = [], I = [], SG = [], NX = [], i, k, s, sd;
+    [OUT, HOLE].forEach(function (L) { L.forEach(function (p, i) { var q = L[(i + 1) % 10], n = L[(i + 2) % 10]; SG.push(p[0], p[1], q[0], q[1]); NX.push(n[0], n[1]); }); });
+    var near = function (x, y) {   /* 모서리까지 거리 (안쪽으로 꺾인 곳도 뾰족하게) */
+      var m = 9, D = 0; for (var i = 0; i < 20; i++) {
+        var ax = SG[i * 4], ay = SG[i * 4 + 1], bx = SG[i * 4 + 2], by = SG[i * 4 + 3], ux = bx - ax, uy = by - ay, l = ux * ux + uy * uy, h = ((x - ax) * ux + (y - ay) * uy) / l, q = Math.abs((x - ax) * uy - (y - ay) * ux) / Math.sqrt(l);
+        if (h >= 0 && h <= 1) { if (q * q < m) { m = q * q; D = q; } }
+        else if (h > 1) { var wx = NX[i * 2] - bx, wy = NX[i * 2 + 1] - by, vx = x - bx, vy = y - by, w = Math.sqrt(wx * wx + wy * wy); if (vx * wx + vy * wy < 0 && vx * vx + vy * vy < m) { m = vx * vx + vy * vy; D = Math.max(q, Math.abs(vx * wy - vy * wx) / w); } }
+      } return D; };
+    var mix = function (a, b, t) { return a + (b - a) * t; };
+    for (i = 0; i < 10; i++) {
+      var a = OUT[i], b = OUT[(i + 1) % 10], c = HOLE[i], d = HOLE[(i + 1) % 10];
+      for (sd = 1; sd > -2; sd -= 2) {
+        var base = V.length / 3;
+        for (k = 0; k <= NU; k++) for (s = 0; s <= NS; s++) { var u = k / NU, v = .5 - .5 * Math.cos(s / NS * Math.PI), x = mix(mix(a[0], b[0], u), mix(c[0], d[0], u), v), y = mix(mix(a[1], b[1], u), mix(c[1], d[1], u), v), e = s === 0 || s === NS ? 0 : clamp(near(x, y) / .042, 0, 1); V.push(x, y, sd * H * (1 - Math.pow(1 - e, 1.6))); K.push(0, 0, sd); E.push((mix(a[0], b[0], u) + mix(c[0], d[0], u)) / 2, (mix(a[1], b[1], u) + mix(c[1], d[1], u)) / 2); }
+        for (k = 0; k < NU; k++) for (s = 0; s < NS; s++) { var p = base + k * (NS + 1) + s; I.push(p, p + 1, p + NS + 1, p + 1, p + NS + 2, p + NS + 1); }
+      }
     }
-    for (var s = 0; s < 2; s++) for (var n = 0; n < 5; n++) {
-      var co = Math.cos(n * 1.256637), si = Math.sin(n * 1.256637), base = V.length / 3;
-      arm.forEach(function (p) { V.push(p[0] * co - p[1] * si, p[0] * si + p[1] * co, s ? -p[2] : p[2]); });
-      for (i = 0; i < NA; i++) for (j2 = 0; j2 < NR; j2++) { var q0 = base + i * W + j2; I.push(q0, q0 + 1, q0 + W, q0 + 1, q0 + W + 1, q0 + W); }
-    }
-    for (i = 0; i < V.length; i += 3) { var X = V[i], Y = V[i + 1], Z = V[i + 2], h0 = 1e-4, a0 = F(X - h0, Y, Z) - F(X + h0, Y, Z), b0 = F(X, Y - h0, Z) - F(X, Y + h0, Z), c0 = F(X, Y, Z - h0) - F(X, Y, Z + h0), l0 = Math.sqrt(a0 * a0 + b0 * b0 + c0 * c0) || 1; O.push(a0 / l0, b0 / l0, c0 / l0); }
-    /* 그리기 */
-    var G = 'precision highp float; uniform mat3 M; uniform float E,U; varying vec3 P;\nvec3 grad(vec3 p){vec3 g=vec3(0.);p.z*=1.45;for(int i=0;i<5;i++){float a=1.570796+float(i)*1.256637;vec2 u=vec2(cos(a),sin(a));float t=dot(p.xy,u),c=clamp(t,0.,.97);vec3 v=vec3(p.xy-u*c,p.z);float l=length(v)+1e-5,w=exp(-22.*(l-.335*(1.-c/.985)-.004));vec3 h=v/l;if(t>0.&&t<.97)h.xy+=u*.3401;g+=w*h;}g.z*=1.45;return normalize(g);}\n';
-    var VS = 'precision highp float; uniform mat3 M; uniform float E; varying vec3 P; attribute vec3 p,o; void main(){P=p;vec3 v=M*(p+o*E);gl_Position=vec4(v.xy/1.06,-v.z*.4+(E>0.?.5:0.),1.);}';
-    var FS = '#extension GL_OES_standard_derivatives : enable\n' + G + `float hash(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-float S(float e,float w,float x){w=max(w,min(fwidth(x)*.75,.03));return smoothstep(e-w,e+w,x);}
-uniform float T;
-void main(){if(hash(floor(gl_FragCoord.xy/U)+3.)*.5+length(P.xy)*.5>T)discard;if(E>0.){gl_FragColor=vec4(1.);return;}
-vec3 n=M*grad(P),r=reflect(vec3(0.,0.,-1.),n);vec2 w=mat2(.80,-.60,.60,.80)*r.xy;float y=w.y+.16*sin(w.x*2.1+.5);
-float N=(hash(floor(gl_FragCoord.xy/U)+7.)-.5);
-float K=S(-.2,.01,y)*(1.-smoothstep(.06,.44,y));K=max(K,(1.-S(-.2,.01,y))*smoothstep(-.92,-.40,y));K=max(K,S(.585,.012,y)*(1.-smoothstep(.59,.86,y)));float L=dot(n,normalize(vec3(-.55,.62,.55)))+N*.30;float G=mix(.17,.62,step(.55,L));float c=G*step(K+N*.45,.5);c=mix(c,1.,S(-.40,.012,y)*(1.-S(.06,.012,y+N*.12)));c=mix(c,1.,S(.505,.012,y)*(1.-S(.585,.012,y)));
-c=mix(c,1.,S(-.24,.01,-n.z));gl_FragColor=vec4(vec3(clamp(c,0.,1.)),1.);}`;
+    var VS = 'precision highp float; uniform mat3 M; uniform mat4 Q; uniform float B; attribute vec3 p; attribute vec3 k; attribute vec2 r; varying vec3 P,Y; varying vec3 C; void main(){P=p;C=k;vec3 v=M*(Q*vec4(mix(r,p.xy,B),p.z*mix(.18,1.,B),1.)).xyz;Y=v;gl_Position=vec4(v.xy/1.56,-v.z*.4,1.);}';
+        var FS = `precision highp float; uniform mat3 M; uniform mat4 Q; uniform vec4 G[20]; uniform vec2 J[20]; uniform float W,F,Z; varying vec3 P,Y,C;
+void main(){float m=9.,d=0.;vec2 o=vec2(0.);
+for(int i=0;i<20;i++){vec2 u=G[i].zw-G[i].xy,a=P.xy-G[i].xy;float L=length(u),h=dot(a,u)/L;vec2 n=vec2(u.y,-u.x)/L;float q=dot(a,n);
+if(h>=0.&&h<=L){if(q*q<m){m=q*q;d=abs(q);o=q>0.?-n:n;}}
+else if(h>L){vec2 b=P.xy-G[i].zw,w=J[i]-G[i].zw;float l=dot(b,b);if(dot(b,w)<0.&&l<m){m=l;vec2 n2=vec2(w.y,-w.x)/length(w);float q2=dot(b,n2);if(abs(q)>abs(q2)){d=abs(q);o=q>0.?-n:n;}else{d=abs(q2);o=q2>0.?-n2:n2;}}}}
+mat3 S=mat3(Q[0].xyz,Q[1].xyz,Q[2].xyz);
+vec3 v=Y,e=normalize(vec3(v.xy*.5,-1.5));float c=0.;
+for(int j=0;j<6;j++){float k=max(d+(float(j)-2.5)/6.*Z*1.3,0.);                /* 모서리 줄이 깨지지 않게 여섯 번 나눠 평균 */
+float g=2.3*(1.-smoothstep(.003,.019,k))+.85*smoothstep(.016,.023,k)*(1.-smoothstep(.026,.052,k));
+vec3 N=normalize(M*(S*normalize(vec3(o*g,C.z<0.?-1.:1.))));if(N.z<0.)N=-N;vec3 r=reflect(e,N);float y=r.y*.86-r.x*.50;
+float s=mix(.50,.88,smoothstep(-.46,.30,y));
+s=mix(s,.04,smoothstep(.42,.56,y));s=mix(s,1.,smoothstep(.70,.82,y));
+s=mix(s,1.,smoothstep(-.42,-.54,y));s=mix(s,.05,smoothstep(-.62,-.76,y));s=mix(s,.55,smoothstep(-.84,-.97,y));c+=s/6.;}
+float w=(dot(v.xy,vec2(.86,.50))-W)*5.;c+=exp(-w*w)*.55+exp(-(w+1.7)*(w+1.7)*9.)*.35;   /* 스치는 빛 */
+gl_FragColor=vec4(vec3(clamp(F<0.?c*(1.+F):mix(c,1.,F),0.,1.)),1.);}`;
     var mk = function (ty, src) { var o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-    var pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, 'p'); gl.bindAttribLocation(pr, 1, 'o'); gl.linkProgram(pr);
+    var pr = gl.createProgram(); gl.attachShader(pr, mk(gl.VERTEX_SHADER, VS)); gl.attachShader(pr, mk(gl.FRAGMENT_SHADER, FS)); gl.bindAttribLocation(pr, 0, 'p'); gl.bindAttribLocation(pr, 1, 'k'); gl.bindAttribLocation(pr, 2, 'r'); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return fail();
     gl.useProgram(pr); gl.enable(gl.DEPTH_TEST); gl.clearColor(0, 0, 0, 0);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(O), gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(K), gl.STATIC_DRAW); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(E), gl.STATIC_DRAW); gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(I), gl.STATIC_DRAW);
-    var uT = gl.getUniformLocation(pr, 'T'), making = still ? 9 : 0, started = C.intro === false, life = 0, spun = false, mat = null, uM = gl.getUniformLocation(pr, 'M'), uE = gl.getUniformLocation(pr, 'E'), uU = gl.getUniformLocation(pr, 'U'), css = 300, q = 2, slow = 0, mx = 0, my = 0, tx = 0, ty = 0, clock = 0, last = 0;
-    function size() { css = cv.offsetWidth || css; var w = Math.round(css * Math.min(q, Math.max(1.5, devicePixelRatio || 1))); if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); } }
+    var U = function (n) { return gl.getUniformLocation(pr, n); }, uM = U('M'), uQ = U('Q'), uB = U('B'), uW = U('W'), uF = U('F'), uZ = U('Z'); gl.uniform4fv(U('G'), new Float32Array(SG)); gl.uniform2fv(U('J'), new Float32Array(NX));
+    var css = 300, res = 2, slow = 0, mx = 0, my = 0, tx = 0, ty = 0, clock = 0, last = 0, mat = null, making = still ? 9 : 0, started = C.intro === false, life = 0, spun = false, lit = 0;
+    /* 변신: 가지런히 겹친 얇은 별 윤곽이 물결치다가, 클릭하면 서로 반대로 휙휙 돌다가 하나씩 연달아 꽂히고, 마지막에 터지듯 크롬 별이 됨 */
+    var ONE = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1], RINGS = 7, THIN = .15, BIG = 1.5, LAND = 1.58, MX = -.03, MY = -.01;
+    var snap = function (u) { u = clamp(u, 0, 1); if (u < .78) { u /= .78; return 1.05 * (u < .5 ? 4 * u * u * u : 1 - Math.pow(2 - 2 * u, 3) / 2); } u = (u - .78) / .22; return 1.05 - .05 * u * u * (3 - 2 * u); };   /* 살짝 지나쳤다가 철컥 */
+    var hitAt = function (i) { return LAND - i * .075; };   /* i번째 겹이 꽂히는 순간 (안쪽이 마지막) */
+    function rings() {
+      var out = [], calm = 1 - clamp(making / .5, 0, 1), wind = Math.sin(clamp(making / .3, 0, 1) * Math.PI);
+      for (var i = 0; i < RINGS; i++) {
+        var odd = i % 2 ? -1 : 1, last = i === RINGS - 1, land = hitAt(i), j = clamp((making - land + .24) / .24, 0, 1), s0 = .34 + i * .11, u = clamp((making - .12 - (RINGS - 1 - i) * .025) / (land - .16), 0, 1), e = 1 - Math.pow(1 - u, 2.6);
+        var busy = Math.sin(u * Math.PI), s = s0 * (1 - .16 * wind) * (1 + busy * (.20 + .16 * Math.sin(i * 2.4 + making * 9))); s = s + (1 - s) * j * j * j; if (last) s = 1 - .16 * wind + .10 * busy * (1 - j);
+        var A = (.36 * Math.sin(life * 1.1 - i * .4) + .10) * calm + Math.PI * 2 * (2 + (i % 3 === 0 ? 1 : 0)) * e * odd, B = .22 * Math.sin(life * .8 - i * .4 + 1) * calm + busy * .38 * Math.sin(making * 6 + i * .5), D = busy * .26 * odd, c = Math.cos(B), n = Math.sin(B), f = Math.sin(A), g = Math.cos(D), h = Math.sin(D); e = Math.cos(A);
+        out.push({ Q: [e * g * s, (c * h + n * f * g) * s, (n * h - c * f * g) * s, 0, -e * h * s, (c * g - n * f * h) * s, (n * g + c * f * h) * s, 0, f * s, -n * e * s, c * e * s, 0, MX * (1 - s), MY * (1 - s), 0, 1], in: making > land });
+      }
+      return out; }
+    function size() { css = cv.offsetWidth || css; var w = Math.round(css * Math.min(res, Math.max(1.5, devicePixelRatio || 1))); if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); } }
     function draw() {
-      var A = .1 * Math.sin(clock * .5) + my * .15, B = clamp(.3 * Math.sin(clock * .62) + mx * .35, -.55, .55) + spin, D = -.2 + .04 * Math.sin(clock * .4);
+      var A = .1 * Math.sin(clock * .5) + my * .16, B = clamp(.32 * Math.sin(clock * .62) + mx * .38, -.6, .6) + spin, D = .03 * Math.sin(clock * .4), z = snap(making / 1.3), rest = 1 - z; rest *= .0;
       var c = Math.cos(A), s = Math.sin(A), e = Math.cos(B), f = Math.sin(B), g = Math.cos(D), h = Math.sin(D);
-      gl.uniformMatrix3fv(uM, false, mat = [e * g, c * h + s * f * g, s * h - c * f * g, -e * h, c * g - s * f * h, s * g + c * f * h, f, -s * e, c * e]); gl.uniform1f(uT, still ? 2 : clamp((making - 1.15) / 1.05, 0, 1) * 1.05);
-      gl.uniform1f(uU, cv.width / css); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-      gl.uniform1f(uE, 2 / css); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0);
-      gl.uniform1f(uE, 0); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0);
-    }
-    /* 첫 화면: 알갱이가 떠다니다가, 클릭하면 모여서 별이 됨 (아래 숫자: 알갱이 수) */
-    var dust = null, D = [], COUNT = fine ? 2800 : 1500;
-    function scatter() {
-      dust = document.createElement('canvas'); dust.className = 'dust'; dust.setAttribute('aria-hidden', 'true'); root.insertBefore(dust, root.firstChild); root.classList.add('making');
-      var area = function (i) { var a = I[i] * 3, b = I[i + 1] * 3, c = I[i + 2] * 3; return Math.abs((V[b] - V[a]) * (V[c + 1] - V[a + 1]) - (V[c] - V[a]) * (V[b + 1] - V[a + 1])); }, top = 0, i, k;
-      for (i = 0; i < I.length; i += 3) top = Math.max(top, area(i));
-      for (k = 0; D.length < COUNT && k < 4e5; k++) { i = Math.floor(Math.random() * I.length / 3) * 3; if (Math.random() * top > area(i)) continue; var a = I[i] * 3; D.push({ x: V[a], y: V[a + 1], z: V[a + 2], an: Math.random() * 6.283, r: .12 + Math.sqrt(Math.random()), s: .7 + Math.random() * 1.3, d: Math.random() * .75, w: Math.random() < .36 ? 2 : 1, c: ['#fff', '#fff', '#a8a8a8', '#606060'][Math.floor(Math.random() * 4)] }); }
-    }
-    function gather() {
-      var g = dust.getContext('2d'), z = Math.min(2, devicePixelRatio || 1), b = cv.getBoundingClientRect(), o = root.getBoundingClientRect(), dw = Math.round(o.width * z), dh = Math.round(o.height * z), far = Math.sqrt(o.width * o.width + o.height * o.height) / 2, cx = b.left - o.left + b.width / 2, cy = b.top - o.top + b.height / 2, R = b.width / 2 / 1.06, out = 1 - clamp((making - 1.9) / .5, 0, 1);
-      if (dust.width !== dw || dust.height !== dh) { dust.width = dw; dust.height = dh; }   // 창 크기가 바뀌어도 별 자리를 따라감
-      g.setTransform(z, 0, 0, z, 0, 0); g.clearRect(0, 0, dust.width, dust.height);
-      D.forEach(function (q) {
-        var u = clamp((making - q.d) / 1.25, 0, 1), e = u * u * u * (u * (u * 6 - 15) + 10), an = q.an + q.s * e * 1.5 + life * .035 * q.s, X = cx + R * (mat[0] * q.x + mat[3] * q.y + mat[6] * q.z), Y = cy - R * (mat[1] * q.x + mat[4] * q.y + mat[7] * q.z), fx = cx + Math.cos(an) * q.r * far * (1 - e * .75), fy = cy + Math.sin(an) * q.r * far * (1 - e * .75);
-        g.globalAlpha = Math.min(1, life * .9) * (.45 + .55 * e) * out; g.fillStyle = q.c; g.fillRect(Math.round(fx + (X - fx) * e), Math.round(fy + (Y - fy) * e), q.w, q.w);
-      });
-      if (making > 2.4) { making = 9; dust.remove(); dust = null; D = []; root.classList.remove('making'); }
+      gl.uniformMatrix3fv(uM, false, mat = [e * g, c * h + s * f * g, s * h - c * f * g, -e * h, c * g - s * f * h, s * g + c * f * h, f, -s * e, c * e]);
+      gl.uniform1f(uW, still ? 9 : lit * 1.9 % 11 - 1.9); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.uniform1f(uF, 0); gl.uniform1f(uB, 1); gl.uniform1f(uZ, 3.12 / cv.width);
+      if (making > 2.5) { gl.uniformMatrix4fv(uQ, false, ONE); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0); return; }
+      var n = 0, i, k, w, glow = 0, boom = making - LAND; for (i = RINGS - 1; i > 0; i--) if (making > hitAt(i)) { n++; glow = Math.max(glow, .55 * (1 - (making - hitAt(i)) / .09)); }
+      w = boom < 0 ? THIN + n * .045 : THIN + .3 + (.7 - THIN) * snap(boom / .3 + .25); if (boom > 0) glow = Math.max(0, 1 - boom / .22);
+      rings().forEach(function (q, i) {
+        var top = i === RINGS - 1, a; if ((q.in && !top)) return; a = top ? w : THIN; k = 1; if (top) { k = 1 + .035 * Math.max(0, glow) + (boom > 0 ? .13 * Math.exp(-boom * 9) * Math.cos(boom * 20) : 0); q.Q = q.Q.map(function (v, m) { return m < 12 ? v * k : v; }); }
+        gl.uniform1f(uB, a); gl.uniform1f(uZ, 3.12 / cv.width / Math.min(1, a)); gl.uniformMatrix4fv(uQ, false, q.Q); gl.uniform1f(uF, top ? Math.max(0, glow) : 0); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0); });
+      /* 터질 때 바깥으로 퍼지는 윤곽 */
+      if (boom > 0) for (i = 0; i < 3; i++) { var u = clamp((boom - i * .07) / .5, 0, 1); if (u <= 0 || u >= 1) continue; k = 1 + .46 * (1 - Math.pow(1 - u, 3)); w = .10 * (1 - u) + .015; gl.uniform1f(uB, w); gl.uniform1f(uZ, 3.12 / cv.width / w); gl.uniformMatrix4fv(uQ, false, [k, 0, 0, 0, 0, k, 0, 0, 0, 0, k, 0, 0, 0, -.03, 1]); gl.uniform1f(uF, -u); gl.drawElements(gl.TRIANGLES, I.length, gl.UNSIGNED_SHORT, 0); }
     }
     function loop(now) {
       requestAnimationFrame(loop); var ms = now - last, dt = clamp(ms / 1000, 0, .05); last = now; if (document.hidden) return;
-      slow = ms > 30 && ms < 400 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20 && q > 1) { q = q > 1.5 ? 1.5 : 1; slow = 0; size(); }   // 느린 기기에서는 해상도를 낮춤
-      clock += dt; mx += (tx - mx) * (1 - Math.exp(-dt * 5)); my += (ty - my) * (1 - Math.exp(-dt * 5)); spin += (spinTo - spin) * (1 - Math.exp(-dt * 3.2)); if (spinTo - spin < .0005) spin = spinTo = 0; life += dt; if (started && making < 9) making += dt * .95; if (making > 1.7 && !spun && !still) { spun = true; turn(); } draw(); if (dust) gather();
+      slow = ms > 30 && ms < 400 ? slow + 1 : Math.max(0, slow - 1); if (slow > 20 && res > 1) { res = res > 1.5 ? 1.5 : 1; slow = 0; size(); }   // 느린 기기에서는 해상도를 낮춤
+      clock += dt; life += dt; if (started && making < 9) making += dt * .95; lit += dt; if (making > LAND + .34 && !spun) { spun = true; turn(); } if (making > 1.95) root.classList.remove('making');
+      mx += (tx - mx) * (1 - Math.exp(-dt * 5)); my += (ty - my) * (1 - Math.exp(-dt * 5)); spin += (spinTo - spin) * (1 - Math.exp(-dt * 3.2)); if (spinTo - spin < .0005) spin = spinTo = 0; draw();
     }
-    size(); draw(); addEventListener('resize', function () { size(); draw(); }); cv.addEventListener('webglcontextlost', function () { if (dust) dust.remove(); dust = null; root.classList.remove('making'); fail(); }); if (!still) { scatter(); $('.enter').addEventListener('click', function () { started = true; }); requestAnimationFrame(loop); }
+    size(); draw(); addEventListener('resize', function () { size(); draw(); }); cv.addEventListener('webglcontextlost', function () { root.classList.remove('making'); fail(); });
+    if (!still) { root.classList.add('making'); $('.enter').addEventListener('click', function () { started = true; }); requestAnimationFrame(loop); }
     if (fine && !still) document.addEventListener('pointermove', function (e) { var r = cv.getBoundingClientRect(); tx = clamp((e.clientX - r.left - r.width / 2) / 460, -1, 1); ty = clamp((e.clientY - r.top - r.height / 2) / 400, -1, 1); }, { passive: true });
   })();
 
